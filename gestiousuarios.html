@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Clase Usuario
+class Usuario {
+    constructor(nombre, edad, correo) {
+        this.nombre = nombre;
+        this.edad = edad;
+        this.correo = correo;
+    }
+
+    mostrarInformacion() {
+        return `Nombre: ${this.nombre}, Edad: ${this.edad}, Correo: ${this.correo}`;
+    }
+}
+
+        //Clase gestión
+class GestionUsuarios {
+    constructor() {
+        this.usuarios = [];
+    }
+
+    agregarUsuario(nombre, edad, correo) {
+        const nuevoUsuario = new Usuario(nombre, edad, correo);
+        this.usuarios.push(nuevoUsuario);
+    }
+
+    //Mostrar como texto (para ver la información de cada usuario de forma legible)
+    mostrarUsuariosTexto() {
+        this.usuarios.forEach(usuario => {
+            console.log(usuario.mostrarInformacion());
+        });
+    }
+
+    //Mostrar comoo bjetos (para ver la estructura de los objetos)
+    mostrarUsuariosObjetos() {
+        console.log(this.usuarios);
+    }
+
+    eliminarUsuario(nombre) {
+        this.usuarios = this.usuarios.filter(u => u.nombre !== nombre);
+    }
+
+    actualizarUsuario(nombre, nuevaEdad, nuevoCorreo) {
+        const usuario = this.usuarios.find(u => u.nombre === nombre);
+        if (usuario) {
+            usuario.edad = nuevaEdad;
+            usuario.correo = nuevoCorreo;
+        }
+    }
+
+    buscarUsuario(nombre) {
+        return this.usuarios.find(u => u.nombre === nombre);
+    }
+
+    filtrarUsuarios(texto) {
+        return this.usuarios.filter(u =>
+            u.nombre.toLowerCase().includes(texto.toLowerCase())
+        );
+    }
+}
+
+//Prueba del sistema
+const sistema = new GestionUsuarios();
+
+sistema.agregarUsuario("Beto", 23, "bbeto67@ucol.mx");
+sistema.agregarUsuario("Pepe", 22, "pepe7@ucol.mx");
+sistema.agregarUsuario("Jaime", 35, "jaime8@ucol.mx");
+
+//Texto
+sistema.mostrarUsuariosTexto();
+
+//Objeto individual
+console.log(sistema.buscarUsuario("Pepe"));
+
+//Objetos
+console.log(sistema.filtrarUsuarios("J"));
+    </script>
+</body>
+</html>
